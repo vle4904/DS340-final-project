@@ -1,0 +1,14 @@
+﻿# ---- data and large files ----
+data/
+*.csv
+*.parquet
+*.safetensors
+*.bin
+*.pt
+# ---- Python / Jupyter ----
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+# ---- secrets ----
+kaggle.json
+.env
