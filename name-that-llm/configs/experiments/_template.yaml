@@ -1,0 +1,10 @@
+# Copy this file to start a new experiment. Change `name` (it names the
+# OOF file and the experiments.csv row) and say what's different in a comment.
+#
+# Feature views: char, word, shape, function, style
+#   ngram: [lo, hi]   max_features: int or omit   weight: float (default 1.0)
+# Models: majority | logreg (C, class_weight) | svc (C, class_weight)
+name: my_experiment
+features:
+  char: {ngram: [3, 5], weight: 1.0}
+model: {type: logreg, C: 10}

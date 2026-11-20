@@ -1,0 +1,5 @@
+# Style features only (~21 punctuation/length rates). How far does typography alone go?
+name: style_lr
+features:
+  style: {}
+model: {type: logreg, C: 1}

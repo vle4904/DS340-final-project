@@ -1,0 +1,5 @@
+# Word 1-2 grams (punctuation kept as tokens) + logistic regression.
+name: word_lr
+features:
+  word: {ngram: [1, 2]}
+model: {type: logreg, C: 10}

@@ -1,0 +1,29 @@
+# Git ignore rules for the DS340 Name That LLM project
+# ---- data (Kaggle rules + size): each teammate downloads it ----
+data/*
+!data/README.md
+# ---- large generated files ----
+models/*
+!models/.gitkeep
+results/oof/
+results/submissions/
+*.safetensors
+*.bin
+*.pt
+*.npz
+*.npy
+# ---- Python / Jupyter ----
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+# ---- secrets ----
+kaggle.json
+.env
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

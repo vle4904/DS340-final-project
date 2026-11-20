@@ -1,0 +1,5 @@
+# Proposal baseline (2): character 3-5 grams + logistic regression.
+name: char_lr
+features:
+  char: {ngram: [3, 5]}
+model: {type: logreg, C: 10}

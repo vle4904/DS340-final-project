@@ -1,0 +1,6 @@
+# Char + word n-grams + logistic regression (best baseline from first EDA).
+name: char_word_lr
+features:
+  char: {ngram: [3, 5]}
+  word: {ngram: [1, 2]}
+model: {type: logreg, C: 10}

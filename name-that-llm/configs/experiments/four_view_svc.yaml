@@ -1,0 +1,9 @@
+# Four TF-IDF views: raw chars, words, word shapes, function words.
+# View weights follow the public "style-aware" notebooks (see docs/citations.md).
+name: four_view_svc
+features:
+  char:     {ngram: [3, 5], max_features: 250000, weight: 1.0}
+  word:     {ngram: [1, 3], max_features: 180000, weight: 0.7}
+  shape:    {ngram: [2, 6], max_features: 60000,  weight: 0.5}
+  function: {ngram: [1, 3], max_features: 50000,  weight: 0.5}
+model: {type: svc, C: 0.5}

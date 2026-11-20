@@ -1,0 +1,4 @@
+# Floor: always predicts one class. Balanced accuracy of ANY constant
+# predictor is exactly 1/18 = 0.0556, whatever the class frequencies.
+name: majority
+model: {type: majority}
