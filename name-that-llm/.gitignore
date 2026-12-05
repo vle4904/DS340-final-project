@@ -27,3 +27,6 @@ kaggle.json
 Thumbs.db
 desktop.ini
 .vscode/
+
+# ---- fold exports for Kaggle (contain competition data) ----
+exports/

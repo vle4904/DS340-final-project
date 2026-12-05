@@ -3,7 +3,9 @@
 18-class authorship attribution (which LLM wrote a passage) for Kaggle's
 Name That LLM competition. Team: Vincent Le, Joyce Xu. Metric: balanced
 accuracy on prompts never seen in training. Due 12/8 (paper + code); talk
-12/8 9:30 AM, slides due 12/7. Current scope: official data only, no external data.
+12/8 9:30 AM, slides due 12/7. Current scope: official data plus one external file, the nlm-matched-clean pool
+(`nlm_pool_v2.parquet`; see `docs/data.md`). The other 4 downloaded sets are not used.
+External rows go only into the training part of each fold.
 
 ## Commands (Windows PowerShell, run from repo root, venv active)
 - Activate: `.\.venv\Scripts\Activate.ps1`

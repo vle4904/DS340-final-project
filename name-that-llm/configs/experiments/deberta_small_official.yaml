@@ -1,0 +1,8 @@
+# First transformer (proposal Experiment 1): DeBERTa-v3-small fine-tuned on OFFICIAL data only.
+# Trained on Kaggle (T4, fp16) from `python -m src.export_folds <this config>`, with
+# notebooks/03_deberta_kaggle.ipynb; logged with `python -m src.log_oof`.
+# Compare with four_view_style_svc (n-grams, official only, 0.379 ± 0.012).
+# Hyperparameters are standard fine-tuning defaults, not tuned; identical in deberta_small_ext_pool.
+name: deberta_small_official
+model: {type: deberta, checkpoint: microsoft/deberta-v3-small, max_len: 256, epochs: 3,
+        lr: 3.0e-5, batch_size: 32, weight_decay: 0.01, warmup: 0.1, seed: 42}

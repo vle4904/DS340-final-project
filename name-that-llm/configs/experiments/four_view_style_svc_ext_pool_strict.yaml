@@ -1,0 +1,15 @@
+# Same as four_view_style_svc_ext_pool; ONE change: a much stricter topic filter.
+# sim_threshold 0.1421 = cross_prompt_threshold(q=0.80) on dev text (holdout excluded),
+# vs 0.1923 (q=0.95). Drops ~1.5k-2.8k external rows per fold instead of ~230-490.
+# Why: robustness check. ext_pool gained +0.064 BA, 4-6x more than the dataset authors
+# reported. If the gain holds here, it is not driven by same-prompt passages slipping
+# through the filter. Not a candidate for tuning: decided before seeing this run's BA.
+name: four_view_style_svc_ext_pool_strict
+features:
+  char:     {ngram: [3, 5], max_features: 250000, weight: 1.0}
+  word:     {ngram: [1, 3], max_features: 180000, weight: 0.7}
+  shape:    {ngram: [2, 6], max_features: 60000,  weight: 0.5}
+  function: {ngram: [1, 3], max_features: 50000,  weight: 0.5}
+  style:    {weight: 0.1}
+model: {type: svc, C: 0.5}
+external: {sources: [nlm_pool], ratio: 1.0, sim_threshold: 0.1421}

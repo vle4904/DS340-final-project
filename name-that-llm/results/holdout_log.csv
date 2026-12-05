@@ -1,0 +1,3 @@
+timestamp,name,config,ba,lab_acc
+2026-12-04T19:27:42,four_view_style_svc_ext_pool,configs/experiments/four_view_style_svc_ext_pool.yaml,0.4611,0.7296
+2026-12-04T19:28:08,four_view_style_svc,configs/experiments/four_view_style_svc.yaml,0.3852,0.6778

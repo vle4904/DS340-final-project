@@ -20,6 +20,12 @@ def build_classifier(spec: dict):
                                   class_weight=weight)
     if kind == "svc":
         return LinearSVC(C=spec.get("C", 0.5), class_weight=weight, max_iter=spec.get("max_iter", 5000))
+    if kind == "deberta":
+        raise ValueError("DeBERTa configs are trained on Kaggle, not by run_cv: run "
+                         "`python -m src.export_folds <config>`, train with notebooks/03_deberta_kaggle.ipynb, "
+                         "then `python -m src.log_oof <config> <oof.npz>`")
+    if kind == "blend":
+        raise ValueError("Blend configs combine saved OOF files: run `python -m src.run_blend <config>`")
     raise ValueError(f"Unknown model type {kind!r}")
 
 

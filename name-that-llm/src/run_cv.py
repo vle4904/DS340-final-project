@@ -9,6 +9,8 @@ Outputs
 
 Every vectorizer and model is fit inside the training part of each fold.
 Holdout prompts are never loaded (load_dev() drops them).
+If the config has an `external` block, external passages join the training
+part only, after dropping those similar to the validation fold (src/external.py).
 """
 import argparse
 import csv
@@ -21,6 +23,7 @@ import numpy as np
 
 from .config import load_config
 from .data import RESULTS_DIR, ROOT, classes, load_dev
+from .external import TopicFilter, fit_pipeline, load_external, training_set
 from .metrics import summarize
 from .models import build_pipeline, predict_proba
 
@@ -44,14 +47,20 @@ def run_cv(cfg: dict, verbose: bool = True):
     dev = load_dev()
     class_order = classes(dev)
     texts, y, folds = dev["text"].to_numpy(), dev["model"].to_numpy(), dev["fold"].to_numpy()
+    ext_cfg = cfg.get("external")
+    ext = load_external(ext_cfg["sources"]) if ext_cfg else None
+    topic = TopicFilter(ext["text"]) if ext is not None else None
     oof = np.zeros((len(dev), len(class_order)))
     for k in np.unique(folds):
         tr, va = folds != k, folds == k
         assert not set(dev.prompt_id[tr]) & set(dev.prompt_id[va]), "prompt leaked across folds"
-        pipe = build_pipeline(cfg).fit(texts[tr], y[tr])
+        X, Y, w, info = training_set(texts[tr], y[tr], ext, ext_cfg, eval_texts=texts[va], topic=topic)
+        pipe = fit_pipeline(build_pipeline(cfg), X, Y, w)
         oof[va] = predict_proba(pipe, texts[va], class_order)
         if verbose:
-            print(f"  fold {k}: done", flush=True)
+            extra = (f" (external kept {info['external_kept']}, dropped {info['external_dropped']})"
+                     if ext_cfg else "")
+            print(f"  fold {k}: done{extra}", flush=True)
     pred = class_order[oof.argmax(1)]
     return dev, oof, pred, summarize(y, pred, folds, class_order)
 

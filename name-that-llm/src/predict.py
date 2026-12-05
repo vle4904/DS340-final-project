@@ -15,6 +15,7 @@ import pandas as pd
 
 from .config import load_config
 from .data import RESULTS_DIR, classes, load_dev, load_holdout, load_test
+from .external import fit_pipeline, load_external, training_set
 from .models import build_pipeline, predict_proba
 
 
@@ -31,7 +32,11 @@ def main():
     test = load_test()
     class_order = classes(train)
 
-    pipe = build_pipeline(cfg).fit(train["text"].to_numpy(), train["model"].to_numpy())
+    ext_cfg = cfg.get("external")
+    ext = load_external(ext_cfg["sources"]) if ext_cfg else None
+    # Test prompts are unknown, so no topic filter here (eval_texts=None).
+    X, Y, w, info = training_set(train["text"].to_numpy(), train["model"].to_numpy(), ext, ext_cfg)
+    pipe = fit_pipeline(build_pipeline(cfg), X, Y, w)
     P = predict_proba(pipe, test["text"].to_numpy(), class_order)
     sub = pd.DataFrame({"id": test["id"].astype(str), "model": class_order[P.argmax(1)]})
 
@@ -39,7 +44,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     sub.to_parquet(out, index=False)
     np.save(out.with_suffix(".probs.npy"), P)
-    print(f"Wrote {out} ({len(sub)} rows, fit on {len(train)} passages)")
+    print(f"Wrote {out} ({len(sub)} rows, fit on {len(train)} official + {info['external_kept']} external passages)")
     print(sub["model"].value_counts().to_string())
 
 

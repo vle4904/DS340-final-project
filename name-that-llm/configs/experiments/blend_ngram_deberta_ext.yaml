@@ -1,0 +1,12 @@
+# One change from four_view_style_svc_ext_pool (0.4427 ± 0.0137): blend it with
+# deberta_small_ext_pool (0.3366 ± 0.0213) by a weighted geometric mean of their
+# out-of-fold probabilities (src/blend.py: log_blend).
+# Why: the two make different mistakes. DeBERTa alone is right on 10.4% of dev passages
+# that the n-gram model gets wrong (error correlation 0.36), so a blend may recover some.
+# The weight is chosen per fold on the OTHER four folds' OOF predictions (nested_weights),
+# from a 0.05 grid; ties go to the n-gram model (listed first). Nothing is retrained.
+name: blend_ngram_deberta_ext
+model:
+  type: blend
+  members: [four_view_style_svc_ext_pool, deberta_small_ext_pool]
+  step: 0.05

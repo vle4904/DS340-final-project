@@ -1,8 +1,11 @@
 # EDA findings (official training data)
 
 Summary of what we learned from exploring `train.csv`. Sources: Vincent's EDA
-notebook (Nov 11), Joyce's data-audit notebook (Nov 9), and the baseline runs
-in `results/experiments.csv`. Each finding lists what it means for the model.
+notebook (Nov 11; **not yet in the repo**: source of the typography, word-choice,
+length-variance, prompt-clustering and row-split findings), Joyce's data-audit
+notebook (Nov 9; `notebooks/01_eda_audit_joyce.ipynb`: structure, coverage, length),
+and the baseline runs in `results/experiments.csv`. Each finding lists what it
+means for the model.
 
 ## Structure
 

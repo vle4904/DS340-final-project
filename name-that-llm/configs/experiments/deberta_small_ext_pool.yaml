@@ -1,0 +1,9 @@
+# Same as deberta_small_official; ONE change: add the nlm-matched-clean pool to each training fold,
+# with exactly the same topic filter and class weights as four_view_style_svc_ext_pool
+# (cutoff 0.1923 = dev q95; see src/external.py, docs/data.md).
+# Why: a transformer needs more data than 1.7k passages per fold; the n-gram model gained +0.064.
+# Compare with four_view_style_svc_ext_pool (0.443 ± 0.014) and deberta_small_official.
+name: deberta_small_ext_pool
+model: {type: deberta, checkpoint: microsoft/deberta-v3-small, max_len: 256, epochs: 3,
+        lr: 3.0e-5, batch_size: 32, weight_decay: 0.01, warmup: 0.1, seed: 42}
+external: {sources: [nlm_pool], ratio: 1.0, sim_threshold: 0.1923}

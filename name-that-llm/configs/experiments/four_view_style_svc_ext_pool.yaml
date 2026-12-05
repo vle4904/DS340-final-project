@@ -1,0 +1,22 @@
+# Same as four_view_style_svc; ONE change: add the nlm-matched-clean pool
+# (nlm_pool_v2.parquet, 37k passages, all 18 labels) to the training part of each fold.
+# Why: 18x more data per class, and it is the only external set covering GLM/Kimi/Qwen,
+# the labs most often mistaken for another lab (notebook 02).
+# ratio 1.0: external weight per class = official weight per class.
+# sim_threshold 0.1923: NOT tuned on BA. It is cross_prompt_threshold(q=0.95) on dev text
+# (holdout excluded): 95% of dev passages have no passage on a DIFFERENT prompt above it.
+# q=0.95 was chosen from a label-free simulation on dev (a dev passage standing in for an
+# external passage on its own prompt): it detects 97% of same-prompt passages, vs 81% at
+# q=0.99, and wrongly drops <1% of unrelated external rows. A flagged passage drops its
+# whole external prompt group. Drops ~230-490 external rows per fold (~1% of the pool).
+# Earlier drafts (0.5, then 0.2686 = q 0.99) were stopped by the leakage review before
+# any result was logged or seen. See src/external.py, docs/data.md.
+name: four_view_style_svc_ext_pool
+features:
+  char:     {ngram: [3, 5], max_features: 250000, weight: 1.0}
+  word:     {ngram: [1, 3], max_features: 180000, weight: 0.7}
+  shape:    {ngram: [2, 6], max_features: 60000,  weight: 0.5}
+  function: {ngram: [1, 3], max_features: 50000,  weight: 0.5}
+  style:    {weight: 0.1}
+model: {type: svc, C: 0.5}
+external: {sources: [nlm_pool], ratio: 1.0, sim_threshold: 0.1923}
