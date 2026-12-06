@@ -1,4 +1,4 @@
-<!-- AI-assisted: drafted with Claude (Anthropic); reviewed by Vincent. -->
+<!-- AI-assisted: drafted with Claude (Anthropic); reviewed by Vincent Le. -->
 <!-- Link: https://www.kaggle.com/code/dhruvtibarewal/name-that-llm-fully-reproducible; author: Dhruv Tibarewal-->
 # Notes on public Kaggle notebooks
 
@@ -36,8 +36,8 @@ never copy code. Any idea we adopt goes in `docs/citations.md` and the paper.
 
 ## "Name That LLM — Fully Reproducible Two-Stage Ensemble" (public LB 0.651; read Dec 5)
 
-By Dhruv Tibarewal: https://www.kaggle.com/code/dhruvtibarewal/name-that-llm-fully-reproducible
-(local copy: `../name-that-llm examples/name-that-llm-fully-reproducible.ipynb`). The notebook credits
+By Dhruv Tibarewal: https://www.kaggle.com/code/dhruvtibarewal/name-that-llm-fully-reproducible.
+The notebook credits
 Nishant Dahal, Nuri Dudak, prvsiyan, Kirill Tymchyshyn and Joseph Adamski for the ideas it builds on. Inference only: every member is trained elsewhere and
 loaded from public datasets; about 7 h on 2×T4, offline.
 

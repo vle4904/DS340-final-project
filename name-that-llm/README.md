@@ -6,13 +6,17 @@ Which of 18 frontier language models wrote a passage? 18-class authorship
 attribution for Kaggle's [Name That LLM](https://www.kaggle.com/competitions/name-that-llm)
 competition, evaluated with balanced accuracy on prompts the model has never seen.
 
+**Start here:** [`docs/project_summary.pdf`](docs/project_summary.pdf) summarizes the project:
+EDA, evaluation setup, models, external data, results, holdout, error analysis and limitations.
+
 ## Setup (Windows PowerShell)
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-# put train.csv, test.csv, sample_submission.parquet in data/  (see docs/data.md)
+# put train.csv, test.csv, sample_submission.parquet in data/
+# put the external pool in data/nlm-matched-clean/nlm_pool_v2.parquet  (see docs/data.md)
 python -m pytest -q          # checks the splits can't leak
 ```
 
@@ -34,7 +38,10 @@ Other commands:
 | Command | What it does |
 |---|---|
 | `python -m src.predict <config>` | Fit on dev prompts, write `results/submissions/<name>.parquet` |
-| `python -m src.holdout <configs...> --confirm` | Score the 30 held-out prompts. **Once, on Dec 1.** |
+| `python -m src.export_folds <config>` | Write per-fold train/validation files for training a model on Kaggle/Colab |
+| `python -m src.log_oof <config> <oof.npz> --note "..."` | Check and log out-of-fold predictions trained elsewhere (e.g. DeBERTa) |
+| `python -m src.run_blend configs/experiments/blend_ngram_deberta_ext.yaml` | Blend saved OOF predictions; weights chosen per fold on the other folds |
+| `python -m src.holdout <configs...> --confirm` | Score the 30 held-out prompts. **Run once on Dec 4; never run again.** |
 | `python -m src.make_splits` | (Already done.) Creates `configs/splits.csv`; refuses to overwrite. |
 
 ## Layout
@@ -48,13 +55,14 @@ Other commands:
 | `notebooks/` | EDA and analysis; imports from `src/` |
 | `results/` | `experiments.csv` log, figures; OOF and submissions (not committed) |
 | `models/` | Trained weights (not committed) |
-| `docs/` | Proposal, EDA findings, notes on public notebooks, citations, course guidelines |
+| `docs/` | Project summary PDF, proposal, data notes, EDA findings, public-notebook notes, citations, course guidelines |
 | `.claude/` | Claude Code skill (`/run-experiment`) and `leakage-reviewer` subagent |
 
-## Current results
+## Results
 
-Official training data only. 5-fold CV grouped by prompt on 120 dev prompts
-(full log: `results/experiments.csv`).
+5-fold CV grouped by prompt on 120 dev prompts (2,159 passages); mean ± std over folds.
+Full log: `results/experiments.csv`. "Ext" = official data plus the external pool, added to the
+training part of each fold only, after a per-fold topic filter (`src/external.py`).
 
 | Experiment | Balanced accuracy | Lab accuracy |
 |---|---|---|
@@ -65,4 +73,20 @@ Official training data only. 5-fold CV grouped by prompt on 120 dev prompts
 | char + word + LR | 0.334 ± 0.017 | 0.70 |
 | four views (char, word, shape, function) + SVC | 0.355 ± 0.013 | 0.69 |
 | four views + LR | 0.367 ± 0.012 | 0.71 |
-| **four views + style + SVC** | **0.379 ± 0.012** | 0.69 |
+| four views + style + SVC | 0.379 ± 0.012 | 0.69 |
+| **four views + style + SVC, ext** (final model) | **0.443 ± 0.014** | 0.74 |
+| same, stricter topic filter | 0.439 ± 0.018 | 0.74 |
+| DeBERTa-v3-small, official only | 0.166 ± 0.012 | 0.55 |
+| DeBERTa-v3-small, ext | 0.337 ± 0.021 | 0.74 |
+| blend: final model + DeBERTa ext (nested weights) | 0.447 ± 0.011 | 0.76 |
+
+The blend's +0.005 is within fold noise (better on 3 of 5 folds), so we report it as a tie and keep
+the single n-gram model as the final model.
+
+**Holdout** (30 prompts, 540 passages, never used before; scored once on Dec 4,
+`results/holdout_log.csv`):
+
+| Model | Balanced accuracy | Lab accuracy |
+|---|---|---|
+| four views + style + SVC | 0.385 | 0.68 |
+| four views + style + SVC, ext | **0.461** | 0.73 |

@@ -30,3 +30,6 @@ desktop.ini
 
 # ---- fold exports for Kaggle (contain competition data) ----
 exports/
+
+# ---- Kaggle run outputs (large, re-downloadable) ----
+results/kaggle/

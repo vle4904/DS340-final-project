@@ -1,4 +1,4 @@
-# AI-assisted: drafted with Claude (Anthropic); reviewed by <teammate>.
+# AI-assisted: drafted with Claude (Anthropic); reviewed by Vincent Le.
 """Fold exports for Kaggle must match our splits exactly; logged OOF files must be checked."""
 import json
 

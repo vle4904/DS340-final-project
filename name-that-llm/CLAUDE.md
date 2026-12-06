@@ -16,7 +16,7 @@ External rows go only into the training part of each fold.
 
 ## Evaluation rules (never break these)
 - IMPORTANT: Never train, tune, select or evaluate on holdout prompts. Only
-  `src/holdout.py --confirm`, run once on Dec 1 when we ask, may touch them.
+  `src/holdout.py --confirm` touched them; it was run once on Dec 4. Never run it again.
 - Never edit `configs/splits.csv`. Every model, including ones trained on
   Colab/Kaggle, uses its folds.
 - Fit every vectorizer, scaler, clustering step and blend weight inside the

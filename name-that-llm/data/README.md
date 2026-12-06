@@ -1,4 +1,4 @@
-<!-- AI-assisted: drafted with Claude (Anthropic); reviewed by <teammate>. -->
+<!-- AI-assisted: drafted with Claude (Anthropic); reviewed by Vincent Le. -->
 # data/ (not committed; each teammate downloads it)
 
 Only this file is tracked by git. Details, checks and usage rules: `docs/data.md`.

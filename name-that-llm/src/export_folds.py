@@ -1,4 +1,4 @@
-# AI-assisted: drafted with Claude (Anthropic); reviewed by <teammate>.
+# AI-assisted: drafted with Claude (Anthropic); reviewed by Vincent Le.
 """Export each fold's exact training and validation sets for training elsewhere (Kaggle/Colab).
 
     python -m src.export_folds configs/experiments/deberta_small_ext_pool.yaml

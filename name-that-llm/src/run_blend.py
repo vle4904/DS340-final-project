@@ -1,4 +1,4 @@
-# AI-assisted: drafted with Claude (Anthropic); reviewed by <teammate>.
+# AI-assisted: drafted with Claude (Anthropic); reviewed by Vincent Le.
 """Blend saved out-of-fold predictions and log the result like any other experiment.
 
     python -m src.run_blend configs/experiments/blend_ngram_deberta_ext.yaml --note "..."

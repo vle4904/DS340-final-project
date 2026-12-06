@@ -12,3 +12,5 @@ __pycache__/
 # ---- secrets ----
 kaggle.json
 .env
+# ---- copies of public Kaggle notebooks (read for ideas only; not ours) ----
+name-that-llm examples/

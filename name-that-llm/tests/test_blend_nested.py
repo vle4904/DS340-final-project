@@ -1,4 +1,4 @@
-# AI-assisted: drafted with Claude (Anthropic); reviewed by <teammate>.
+# AI-assisted: drafted with Claude (Anthropic); reviewed by Vincent Le.
 """Blend weights must be chosen without the labels of the fold they are applied to."""
 import numpy as np
 import pytest

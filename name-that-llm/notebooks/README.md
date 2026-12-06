@@ -6,9 +6,7 @@ into `src/`.
 
 | Notebook | Purpose |
 |---|---|
-| `01_eda_*.ipynb` | Put Vincent's and Joyce's EDA notebooks here (e.g. `01_eda_audit_joyce.ipynb`, `01_eda_style_vincent.ipynb`). |
-| `02_cv_error_analysis.ipynb` | Compares all logged experiments; per-model recall, confusion matrix, lab view and accuracy by length for one run. |
-| `03_...` | Next: DeBERTa fine-tuning (Colab/Kaggle), using `configs/splits.csv`. |
-| `submission.ipynb` (later) | The Kaggle submission notebook: offline, 2×T4, under 9 hours. |
-
-Number new notebooks in the order they were created.
+| `01_eda_audit_joyce.ipynb` | Joyce's data audit: structure, label and prompt coverage, passage length. |
+| `01_eda_vincent.ipynb` | Vincent's EDA: typography, word choice, length variance, prompt clustering, why rows must be split by prompt. |
+| `02_cv_error_analysis.ipynb` | Results and error analysis. Sections 1–7: all logged experiments, per-model recall, confusion matrix, lab view, accuracy by length, effect of external data. Section 8: DeBERTa and the nested blend. |
+| `03_deberta_kaggle.ipynb` | DeBERTa-v3-small fine-tuning on Kaggle (T4 GPU) using the fold files from `src.export_folds`; its out-of-fold predictions are logged with `src.log_oof`. |

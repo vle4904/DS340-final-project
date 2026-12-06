@@ -1,4 +1,4 @@
-# AI-assisted: drafted with Claude (Anthropic); reviewed by <teammate>.
+# AI-assisted: drafted with Claude (Anthropic); reviewed by Vincent Le.
 """External training passages (public Kaggle datasets, see docs/data.md).
 
 Rules (docs/data.md, "Rules for using it"):

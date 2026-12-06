@@ -1,4 +1,4 @@
-# AI-assisted: drafted with Claude (Anthropic); reviewed by <teammate>.
+# AI-assisted: drafted with Claude (Anthropic); reviewed by Vincent Le.
 """Log out-of-fold predictions from a model trained elsewhere (Kaggle/Colab).
 
     python -m src.log_oof configs/experiments/deberta_small_ext_pool.yaml path/to/oof.npz --note "..."
