@@ -1,0 +1,12 @@
+{
+  "python": "3.12.16",
+  "scikit_learn": "1.7.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "joblib": "1.6.0",
+  "transformer": "transformers 4.55.4; torch 2.8.0; BERT-tiny; CPU",
+  "data_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+  "weight_training_rows": 2699,
+  "holdout_evaluation_training_rows": 2159,
+  "note": "folds.csv and cv.csv contain linear models; neural_folds.csv contains the three encoder training modes."
+}

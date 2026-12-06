@@ -41,6 +41,7 @@ Other commands:
 | `python -m src.export_folds <config>` | Write per-fold train/validation files for training a model on Kaggle/Colab |
 | `python -m src.log_oof <config> <oof.npz> --note "..."` | Check and log out-of-fold predictions trained elsewhere (e.g. DeBERTa) |
 | `python -m src.run_blend configs/experiments/blend_ngram_deberta_ext.yaml` | Blend saved OOF predictions; weights chosen per fold on the other folds |
+| `python -m src.joyce_results` | Check Joyce's Colab runs against our splits and score them (`--log` was run once) |
 | `python -m src.holdout <configs...> --confirm` | Score the 30 held-out prompts. **Run once on Dec 4; never run again.** |
 | `python -m src.make_splits` | (Already done.) Creates `configs/splits.csv`; refuses to overwrite. |
 
@@ -53,6 +54,7 @@ Other commands:
 | `src/` | All reusable code: data loading, features, models, CV, blending, prediction |
 | `tests/` | Checks the agent and we can run (`python -m pytest -q`) |
 | `notebooks/` | EDA and analysis; imports from `src/` |
+| `ds340_name_that_llm_model_training_joyce/` | Joyce's Model 1.0 (Colab): family-routed LR, BERT-tiny comparison, external-data run; see its README |
 | `results/` | `experiments.csv` log, figures; OOF and submissions (not committed) |
 | `models/` | Trained weights (not committed) |
 | `docs/` | Project summary PDF, proposal, data notes, EDA findings, public-notebook notes, citations, course guidelines |
@@ -79,9 +81,17 @@ training part of each fold only, after a per-fold topic filter (`src/external.py
 | DeBERTa-v3-small, official only | 0.166 ± 0.012 | 0.55 |
 | DeBERTa-v3-small, ext | 0.337 ± 0.021 | 0.74 |
 | blend: final model + DeBERTa ext (nested weights) | 0.447 ± 0.011 | 0.76 |
+| *Joyce:* n-grams + style, LR, flat | 0.351 ± 0.026 | 0.69 |
+| *Joyce:* n-grams + style, LR, soft family routing | 0.343 ± 0.030 | 0.72 |
+| *Joyce:* same, flat, + external data¹ | 0.428 ± 0.033 | 0.74 |
+| *Joyce:* same, soft routing, + external data¹ | 0.436 ± 0.026 | 0.75 |
+| *Joyce:* BERT-tiny full fine-tune, official only | 0.213 ± 0.010 | |
 
 The blend's +0.005 is within fold noise (better on 3 of 5 folds), so we report it as a tie and keep
 the single n-gram model as the final model.
+
+¹ Joyce's external run used `nlm_matched_clean.parquet` (24,443 rows) without the per-fold topic
+filter, so it may be slightly optimistic; see `ds340_name_that_llm_model_training_joyce/README.md`.
 
 **Holdout** (30 prompts, 540 passages, never used before; scored once on Dec 4,
 `results/holdout_log.csv`):
@@ -90,3 +100,6 @@ the single n-gram model as the final model.
 |---|---|---|
 | four views + style + SVC | 0.385 | 0.68 |
 | four views + style + SVC, ext | **0.461** | 0.73 |
+
+Joyce scored her own models on the same holdout in her notebooks (routes chosen on dev folds first):
+flat 0.356, soft 0.387; with external data flat 0.420, soft 0.430.

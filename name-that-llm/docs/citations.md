@@ -59,6 +59,9 @@ abdullah1afify, 21% of lucasboesen) and because their prompt banks shaped it.
 - PyTorch; Hugging Face Transformers (Wolf et al., 2020, "Transformers: State-of-the-Art Natural Language Processing", EMNLP System Demonstrations)
 - DeBERTa-v3-small (`microsoft/deberta-v3-small`, MIT license): He, Gao and Chen, 2023, "DeBERTaV3: Improving DeBERTa using ELECTRA-Style Pre-Training with Gradient-Disentangled Embedding Sharing", ICLR
 
+- BERT-tiny (`prajjwal1/bert-tiny`, used in Joyce's Model 1.0): Turc et al., 2019, "Well-Read Students Learn Better: On the Importance of Pre-training Compact Models", arXiv:1908.08962; Bhargava, Drozd and Rogers, 2021, "Generalization in NLI: Ways (Not) To Go Beyond Simple Heuristics", Insights from Negative Results in NLP
+- LoRA (Joyce's BERT-tiny comparison): Hu et al., 2022, "LoRA: Low-Rank Adaptation of Large Language Models", ICLR
+
 ## AI assistance
 Per the proposal, substantial AI-generated code is marked in the source. The
 initial project scaffold (`src/`, `tests/`, `configs/`) was drafted with Claude

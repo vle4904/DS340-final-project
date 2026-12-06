@@ -48,6 +48,7 @@ are uploaded as a Kaggle dataset; they live in `models/` locally (gitignored).
 - Course requirements, rubric, dates: `docs/guidelines/`
 - Our proposal (experiments we promised): `docs/proposal.md`
 - EDA findings, public-notebook notes: `docs/eda_findings.md`, `docs/public_notebooks.md`
+- Joyce's Model 1.0 (Colab; same splits): `ds340_name_that_llm_model_training_joyce/`, loaded by `src/joyce_results.py`
 - Data and split definition: `docs/data.md`. `data/` is read-only; never commit data.
 
 ## When compacting

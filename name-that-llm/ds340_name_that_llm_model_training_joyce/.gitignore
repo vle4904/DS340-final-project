@@ -1,0 +1,11 @@
+# Joyce's Model 1.0 work. Committed: notebooks, READMEs, result CSVs (ids + predicted labels only).
+# Not committed (large or data; get them from the Drive links in the READMEs):
+*.joblib
+*.parquet
+*.zip
+name-that-llm/
+# older copies of the EDA notebooks; the current versions are in ../notebooks/
+EDA/01_eda_vincent.ipynb
+EDA/DS340_Name_That_LLM_EDA_Joyce.ipynb
+# result CSVs are small and contain no passage text
+!*.csv

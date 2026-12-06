@@ -31,6 +31,11 @@ already contains most of their passages, and the rest skipped the pool author's 
 stay credited in `docs/citations.md` because the pool includes their passages. The table and checks below
 describe them as they were on Dec 3.
 
+**Exception: Joyce's Model 1.0 external run** (`ds340_name_that_llm_model_training_joyce/`) used the
+earlier `nlm_matched_clean.parquet` (24,443 rows; 96% of them are also in the pool), deduplicated against
+train but without the per-fold topic filter below. Its CV may therefore be slightly optimistic; it is
+reported as-is and marked wherever it appears.
+
 Five public Kaggle datasets were downloaded, each unzipped into its own folder in `data/` (download links in
 `data/README.md`; credits and licenses in `docs/citations.md`). All passages are model generations
 from new prompts; none of them contains competition text.
