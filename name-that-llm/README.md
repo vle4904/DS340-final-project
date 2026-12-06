@@ -81,7 +81,7 @@ training part of each fold only, after a per-fold topic filter (`src/external.py
 | DeBERTa-v3-small, official only | 0.166 ± 0.012 | 0.55 |
 | DeBERTa-v3-small, ext | 0.337 ± 0.021 | 0.74 |
 | blend: final model + DeBERTa ext (nested weights) | 0.447 ± 0.011 | 0.76 |
-| *Joyce:* n-grams + style, LR, flat | 0.351 ± 0.026 | 0.69 |
+| *Joyce:* n-grams + style, LR, flat | 0.351 ± 0.026 | 0.68 |
 | *Joyce:* n-grams + style, LR, soft family routing | 0.343 ± 0.030 | 0.72 |
 | *Joyce:* same, flat, + external data¹ | 0.428 ± 0.033 | 0.74 |
 | *Joyce:* same, soft routing, + external data¹ | 0.436 ± 0.026 | 0.75 |
@@ -91,7 +91,7 @@ The blend's +0.005 is within fold noise (better on 3 of 5 folds), so we report i
 the single n-gram model as the final model.
 
 ¹ Joyce's external run used `nlm_matched_clean.parquet` (24,443 rows) without the per-fold topic
-filter, so it may be slightly optimistic; see `ds340_name_that_llm_model_training_joyce/README.md`.
+filter; see `ds340_name_that_llm_model_training_joyce/README.md`.
 
 **Holdout** (30 prompts, 540 passages, never used before; scored once on Dec 4,
 `results/holdout_log.csv`):
