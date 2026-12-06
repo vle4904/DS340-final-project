@@ -1,5 +1,5 @@
 # Joyce's Model 1.0 work. Committed: notebooks, READMEs, result CSVs (ids + predicted labels only).
-# Not committed (large or data; get them from the Drive links in the READMEs):
+# Not committed (large or data). Model zips: Drive links in the READMEs. Data: Kaggle links in the READMEs.
 *.joblib
 *.parquet
 *.zip
