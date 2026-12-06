@@ -13,7 +13,7 @@ The ZIP contains the saved weights (`best.joblib` and `hierarchy.joblib`) and th
 
 ## Retrain on the official data
 
-1. Set `MODE = 'train'`. The notebook can download the verified training CSV automatically. To use the folder copy instead, download [name-that-llm.zip](https://www.kaggle.com/competitions/name-that-llm/data), extract **train.csv**, and upload that CSV to the Colab **Files** pane in the working directory (normally `/content`) before running the cells.
+1. Set `MODE = 'train'`. Download **train.csv** from the [Kaggle competition data page](https://www.kaggle.com/competitions/name-that-llm/data) (you must accept the competition rules) and upload that CSV to the Colab **Files** pane in the working directory (normally `/content`) before running the cells.
 2. Leave `RUN_ENCODERS = False` for the linear classifiers. Set it to `True` to also run the BERT-tiny Frozen Encoder, Full Fine-tuning and LoRA comparisons. Colab downloads the pinned BERT-tiny checkpoint for this option. A GPU is recommended for the encoder runs.
 3. Choose **Runtime → Run all**. The notebook checks the training CSV, writes the helper modules, trains the models, and downloads **DS340_run.zip** at the end. You can supply that new ZIP in a later `predict` run.
 

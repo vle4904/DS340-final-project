@@ -44,5 +44,9 @@ For comparison, the repo's main models on the same folds: four views + style + S
 
 ## Not in git
 
-Model weights (`*.joblib`, 47–102 MB), the external parquet files, the competition data copy and the
-result zips are kept out of the repo. Get them from the Google Drive links in each subfolder's README.
+Model weights (`*.joblib`, 47–102 MB), the external parquet files, the competition data and the
+result zips are kept out of the repo. The competition data comes from the
+[Kaggle competition page](https://www.kaggle.com/competitions/name-that-llm/data) and the external file from
+[nlm-matched-clean](https://www.kaggle.com/datasets/dhruvtibarewal/nlm-matched-clean/versions/2); the model
+zips are linked in each subfolder's README. For this public repo, the data links in Joyce's notebooks and
+READMEs were changed to point to Kaggle instead of copies of the data; nothing else in her files was changed.
