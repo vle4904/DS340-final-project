@@ -4,7 +4,7 @@
 
 ## Predict with the saved model
 
-1. Download [DS340_Models_and_Results_joyce.zip](https://drive.google.com/file/d/1DW3lYvn7TFWhN0SDp88I5QxR6SZ2sI8z/view?usp=drivesdk) from this folder. Keep the ZIP intact.
+1. Download [DS340_Models_and_Results_joyce.zip](https://drive.google.com/file/d/1DW3lYvn7TFWhN0SDp88I5QxR6SZ2sI8z/view?usp=drivesdk) from Google Drive. Keep the ZIP intact.
 2. Open the notebook on a CPU runtime. Keep `MODE = 'predict'` in the first code cell. In **Identify the Model That Wrote a Passage**, replace the sample in `passages` with your own English text.
 3. Choose **Runtime → Run all**. When the upload prompt appears, select **DS340_Models_and_Results_joyce.zip**.
 4. Read `predicted_model` in the two result tables. The first uses the Flat classifier, the second uses the hierarchical classifier. To try another passage in the same session, edit and rerun the passage cell.
