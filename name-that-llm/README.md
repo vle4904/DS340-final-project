@@ -8,6 +8,8 @@ competition, evaluated with balanced accuracy on prompts the model has never see
 
 **Start here:** [`docs/project_summary.pdf`](docs/project_summary.pdf) summarizes the project:
 EDA, evaluation setup, models, external data, results, holdout, error analysis and limitations.
+The final paper is [`docs/paper.pdf`](docs/paper.pdf) (Word version: `docs/paper.docx`); its figures
+are saved by Section 10 of `notebooks/02_cv_error_analysis.ipynb` into `results/figures/`.
 
 ## Setup (Windows PowerShell)
 
