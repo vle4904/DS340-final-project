@@ -6,7 +6,8 @@
 Writes results/submissions/<name>.parquet with columns id, model
 (the format of data/sample_submission.parquet). The holdout prompts are
 NOT used for fitting; add --include-holdout only for the final submission
-after the holdout has been evaluated once (Dec 1).
+after the holdout has been evaluated once (done Dec 4; used for the Kaggle submission,
+notebooks/04_kaggle_submission.ipynb).
 """
 import argparse
 

@@ -45,6 +45,23 @@ Other commands:
 | `python -m src.holdout <configs...> --confirm` | Score the 30 held-out prompts. **Run once on Dec 4; never run again.** |
 | `python -m src.make_splits` | (Already done.) Creates `configs/splits.csv`; refuses to overwrite. |
 
+## Kaggle submission
+
+The competition is scored by rerunning a notebook offline on the hidden test set.
+[`notebooks/04_kaggle_submission.ipynb`](notebooks/04_kaggle_submission.ipynb) trains the final model
+(four views + style + SVC with the external pool) inside Kaggle on CPU and writes `submission.parquet`.
+For this final fit it trains on **all 150 official prompts** (`--include-holdout`): the holdout had already
+been scored once (Dec 4), so the reported CV and holdout numbers are unaffected.
+
+1. Build the code bundle (from this folder):
+   `tar -a -c -f exports/kaggle_code.zip --exclude __pycache__ src configs`
+   (Windows' built-in `tar`; avoid PowerShell's `Compress-Archive`, which writes backslashes into zip paths).
+2. Upload `exports/kaggle_code.zip` to Kaggle as a new private dataset (for example `ntl-code`).
+3. On the competition page: Code → New Notebook → File → Import Notebook → `04_kaggle_submission.ipynb`.
+4. Add inputs: the competition data, `dhruvtibarewal/nlm-matched-clean` (version 2) and your `ntl-code`
+   dataset. Settings: Internet off, Accelerator None.
+5. Save Version → Save & Run All; check that the output has `submission.parquet`, then Submit.
+
 ## Layout
 
 | Folder | Role |
