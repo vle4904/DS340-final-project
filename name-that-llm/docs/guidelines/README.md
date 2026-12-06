@@ -1,13 +1,10 @@
 # Course guidelines (DS340, Fall 2026)
 
-Markdown copies of the course PDFs. The PDFs are authoritative if they differ.
-
-| File | Contents |
-|---|---|
-| `final_project_instructions.md` | Checkin, 4-minute presentation, code, paper requirements, grading breakdown |
-| `rubric.md` | The 8 questions the holistic grade (85%) is based on |
-| `proposal_instructions.md` | What the proposal had to contain (ours: `docs/proposal.md`) |
-| `presentation_schedule.md` | All presentation slots; ours is highlighted |
+Our own summary of the DS340 final-project requirements. The course handouts (instructions,
+proposal instructions, rubric) are the instructor's material, so they and our word-for-word copies
+(`final_project_instructions.md`, `proposal_instructions.md`, `rubric.md`) are kept locally only and
+not committed. `presentation_schedule.md` has only our slot. Our proposal: `docs/proposal.md`
+(text) and `docs/DS340 Final Project Proposal.pdf` (as submitted).
 
 ## Key dates
 

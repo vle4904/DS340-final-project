@@ -14,3 +14,7 @@ kaggle.json
 .env
 # ---- copies of public Kaggle notebooks (read for ideas only; not ours) ----
 name-that-llm examples/
+# ---- course handouts (instructor's material; kept locally) ----
+project guidelines/
+# duplicate of name-that-llm/docs/DS340 Final Project Proposal.pdf
+DS340 Final Project.pdf
