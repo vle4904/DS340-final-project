@@ -35,7 +35,14 @@ def load_train() -> pd.DataFrame:
 
 
 def load_test() -> pd.DataFrame:
-    return pd.read_csv(DATA_DIR / "test.csv")
+    """Test rows with `id` and `text` kept exactly as strings.
+
+    The hidden Kaggle test set may hold passages pandas would read as missing ("NA", "null",
+    an empty field) or all-digit ids; both must survive as text, or TF-IDF fails on NaN.
+    """
+    df = pd.read_csv(DATA_DIR / "test.csv", dtype=str, keep_default_na=False)
+    df["text"] = df["text"].fillna("")
+    return df
 
 
 def classes(df: pd.DataFrame | None = None) -> np.ndarray:
