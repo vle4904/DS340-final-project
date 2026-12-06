@@ -62,6 +62,9 @@ been scored once (Dec 4), so the reported CV and holdout numbers are unaffected.
    dataset. Settings: Internet off, Accelerator None.
 5. Save Version → Save & Run All; check that the output has `submission.parquet`, then Submit.
 
+**Result (Dec 6): public leaderboard balanced accuracy 0.418.** The public score covers part of the
+~4,000 hidden passages, on prompts from outside the 150 training prompts.
+
 ## Layout
 
 | Folder | Role |
@@ -117,6 +120,9 @@ filter; see `ds340_name_that_llm_model_training_joyce/README.md`.
 |---|---|---|
 | four views + style + SVC | 0.385 | 0.68 |
 | four views + style + SVC, ext | **0.461** | 0.73 |
+
+The same model, trained on all 150 prompts, scores **0.418** on Kaggle's public leaderboard (Dec 6;
+see *Kaggle submission*).
 
 Joyce scored her own models on the same holdout in her notebooks (routes chosen on dev folds first):
 flat 0.356, soft 0.387; with external data flat 0.420, soft 0.430.
