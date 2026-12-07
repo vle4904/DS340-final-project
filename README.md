@@ -6,16 +6,20 @@ Which of 18 frontier language models wrote a passage? 18-class authorship
 attribution for Kaggle's [Name That LLM](https://www.kaggle.com/competitions/name-that-llm)
 competition, evaluated with balanced accuracy on prompts the model has never seen.
 
-**Start here:** [`docs/project_summary.pdf`](docs/project_summary.pdf) summarizes the project:
+**Start here:** [`docs/project_summary.pdf`](name-that-llm/docs/project_summary.pdf) summarizes the project:
 EDA, evaluation setup, models, external data, results, holdout, error analysis and limitations.
-The final paper is [`docs/DS340 Final Project Paper.pdf`](<docs/DS340 Final Project Paper.pdf>)
+The final paper is [`docs/DS340 Final Project Paper.pdf`](<name-that-llm/docs/DS340 Final Project Paper.pdf>)
 (Word version: `docs/DS340 Final Project Paper.docx`); its figures are saved by Section 10 of
 `notebooks/02_cv_error_analysis.ipynb` into `results/figures/`. Presentation slides:
-[`docs/DS340 - Name That LLM - Vincent&Joyce.pptx`](<docs/DS340 - Name That LLM - Vincent&Joyce.pptx>).
+[`docs/DS340 - Name That LLM - Vincent&Joyce.pptx`](<name-that-llm/docs/DS340 - Name That LLM - Vincent&Joyce.pptx>).
 
 ## Setup (Windows PowerShell)
 
+The project lives in [`name-that-llm/`](name-that-llm/). All paths and commands below are
+relative to that folder, so `cd` into it first.
+
 ```powershell
+cd name-that-llm
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -52,12 +56,12 @@ Other commands:
 ## Kaggle submission
 
 The competition is scored by rerunning a notebook offline on the hidden test set.
-[`notebooks/04_kaggle_submission.ipynb`](notebooks/04_kaggle_submission.ipynb) trains the final model
+[`notebooks/04_kaggle_submission.ipynb`](name-that-llm/notebooks/04_kaggle_submission.ipynb) trains the final model
 (four views + style + SVC with the external pool) inside Kaggle on CPU and writes `submission.parquet`.
 For this final fit it trains on **all 150 official prompts** (`--include-holdout`): the holdout had already
 been scored once (Dec 4), so the reported CV and holdout numbers are unaffected.
 
-1. Build the code bundle (from this folder):
+1. Build the code bundle (from `name-that-llm/`):
    `tar -a -c -f exports/kaggle_code.zip --exclude __pycache__ src configs`
    (Windows' built-in `tar`; avoid PowerShell's `Compress-Archive`, which writes backslashes into zip paths).
 2. Upload `exports/kaggle_code.zip` to Kaggle as a new private dataset (for example `ntl-code`).
@@ -70,6 +74,8 @@ been scored once (Dec 4), so the reported CV and holdout numbers are unaffected.
 ~4,000 hidden passages, on prompts from outside the 150 training prompts.
 
 ## Layout
+
+Folders inside `name-that-llm/`:
 
 | Folder | Role |
 |---|---|
